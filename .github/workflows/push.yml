@@ -12,9 +12,9 @@ jobs:
     if: github.event.pull_request.merged == true
     uses: ac-on-ac/reusable-automated-terraform-apply/.github/workflows/apply.yml@main
     with:
-      arm_client_id: ${{ secrets.ARM_CLIENT_ID }}
-      arm_tenant_id: ${{ secrets.ARM_TENANT_ID }}
-      arm_subscription_id: ${{ secrets.ARM_SUBSCRIPTION_ID }}
+      arm_client_id: ${{ vars.ARM_CLIENT_ID }}
+      arm_tenant_id: ${{ vars.ARM_TENANT_ID }}
+      arm_subscription_id: ${{ vars.ARM_SUBSCRIPTION_ID }}
       azure_backend_resource_group_name: rg-terraform-backend
       azure_backend_storage_account_name: sacheeseboytf
       azure_backend_container_name: tfstate
