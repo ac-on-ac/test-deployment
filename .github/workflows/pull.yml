@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   terraform-scan:
-    uses: ac-on-ac/reusable-terraform-static-analysis/.github/workflows/analysis.yml@v1.0.0
+    uses: ac-on-ac/reusable-terraform-static-analysis/.github/workflows/analysis.yml@main
 
   terraform-plan:
     needs: [terraform-scan]
