@@ -1,0 +1,30 @@
+name: Terraform Scan and Plan
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pull-requests: write
+  id-token: write
+
+jobs:
+  terraform-scan:
+    uses: ac-on-ac/reusable-terraform-static-analysis/.github/workflows/analysis.yml@v1.0.0
+
+  terraform-plan:
+    needs: [terraform-scan]
+    uses: ac-on-ac/reusable-automated-terraform-plan/.github/workflows/plan.yml@main
+    with:
+      arm_client_id: ${{ secrets.ARM_CLIENT_ID }}
+      arm_tenant_id: ${{ secrets.ARM_TENANT_ID }}
+      arm_subscription_id: ${{ secrets.ARM_SUBSCRIPTION_ID }}
+      azure_backend_resource_group_name: rg-terraform-backend
+      azure_backend_storage_account_name: sacheeseboytf
+      azure_backend_container_name: tfstate
+      azure_backend_key: test-deployment.tfstate

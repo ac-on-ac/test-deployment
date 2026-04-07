@@ -1,0 +1,8 @@
+framework:
+  - terraform
+
+check:
+  - CKV_AZURE*
+
+download-external-modules: false
+evaluate-variables: true
