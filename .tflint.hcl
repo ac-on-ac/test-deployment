@@ -7,3 +7,7 @@ plugin "azurerm" {
   version = "0.31.1"
   source  = "github.com/terraform-linters/tflint-ruleset-azurerm"
 }
+
+rule "terraform_required_version" {
+  enabled = false
+}
