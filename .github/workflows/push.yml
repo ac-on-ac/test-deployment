@@ -1,0 +1,21 @@
+name: Terraform Apply
+
+on:
+  pull_request:
+    types:
+      - closed
+    branches:
+      - main
+
+jobs:
+  terraform-apply:
+    if: github.event.pull_request.merged == true
+    uses: ac-on-ac/reusable-automated-terraform-apply/.github/workflows/apply.yml@main
+    with:
+      arm_client_id: ${{ vars.ARM_CLIENT_ID }}
+      arm_tenant_id: ${{ vars.ARM_TENANT_ID }}
+      arm_subscription_id: ${{ vars.ARM_SUBSCRIPTION_ID }}
+      azure_backend_resource_group_name: rg-terraform-backend
+      azure_backend_storage_account_name: sacheeseboytf
+      azure_backend_container_name: tfstate
+      azure_backend_key: test-deployment.tfstate
