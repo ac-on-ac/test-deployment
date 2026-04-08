@@ -7,6 +7,13 @@ on:
     branches:
       - main
 
+<<<<<<< HEAD
+permissions:
+  contents: read
+  id-token: write
+
+=======
+>>>>>>> 91c82315a415d375b498a263573d1da5a8130a9c
 jobs:
   terraform-apply:
     if: github.event.pull_request.merged == true
