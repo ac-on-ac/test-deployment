@@ -1,0 +1,27 @@
+name: Terraform Drift Detection
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  issues: write
+
+jobs:
+  drift:
+    uses: ac-on-ac/reusable-terraform-drift-detection/.github/workflows/drift-detection.yml@main
+    with:
+      working_directory: infra/environments/prod
+      arm_client_id: ${{ vars.ARM_CLIENT_ID }}
+      arm_tenant_id: ${{ vars.ARM_TENANT_ID }}
+      arm_subscription_id: ${{ vars.ARM_SUBSCRIPTION_ID }}
+      azure_backend_resource_group_name: rg-terraform-backend
+      azure_backend_storage_account_name: sacheeseboytf
+      azure_backend_container_name: tfstate
+      azure_backend_key: test-deployment.tfstate
+      issue_assignees: iam-aaron
+      issue_labels: "terraform drift"
+    secrets: inherit

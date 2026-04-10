@@ -14,7 +14,7 @@ permissions:
 jobs:
   terraform-apply:
     if: github.event.pull_request.merged == true
-    uses: ac-on-ac/reusable-automated-terraform-apply/.github/workflows/apply.yml@main
+    uses: ac-on-ac/reusable-automated-terraform-apply/.github/workflows/apply.yml@v1.0.0
     with:
       arm_client_id: ${{ vars.ARM_CLIENT_ID }}
       arm_tenant_id: ${{ vars.ARM_TENANT_ID }}
