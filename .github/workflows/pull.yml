@@ -15,11 +15,11 @@ permissions:
 
 jobs:
   terraform-scan:
-    uses: ac-on-ac/reusable-terraform-static-analysis/.github/workflows/analysis.yml@main
+    uses: ac-on-ac/reusable-terraform-static-analysis/.github/workflows/analysis.yml@v1.0.0
 
   terraform-plan:
     needs: [terraform-scan]
-    uses: ac-on-ac/reusable-automated-terraform-plan/.github/workflows/plan.yml@main
+    uses: ac-on-ac/reusable-automated-terraform-plan/.github/workflows/plan.yml@v1.0.0
     with:
       arm_client_id: ${{ vars.ARM_CLIENT_ID }}
       arm_tenant_id: ${{ vars.ARM_TENANT_ID }}

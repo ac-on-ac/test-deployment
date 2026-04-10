@@ -1,0 +1,28 @@
+name: Terraform Destroy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "GitHub environment to use for the destroy approval gate. Leave empty to skip approval and destroy immediately."
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  destroy:
+    uses: ac-on-ac/reusable-terraform-destroy/.github/workflows/destroy.yml@main
+    with:
+      environment: ${{ inputs.environment }}
+      arm_client_id: ${{ vars.ARM_CLIENT_ID }}
+      arm_tenant_id: ${{ vars.ARM_TENANT_ID }}
+      arm_subscription_id: ${{ vars.ARM_SUBSCRIPTION_ID }}
+      azure_backend_resource_group_name: rg-terraform-backend
+      azure_backend_storage_account_name: sacheeseboytf
+      azure_backend_container_name: tfstate
+      azure_backend_key: test-deployment.tfstate
+    secrets: inherit
